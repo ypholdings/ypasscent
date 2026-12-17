@@ -1,8 +1,8 @@
 // Nav scroll effect
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
+if (navbar) window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 60);
-});
+}, { passive: true });
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
@@ -89,17 +89,42 @@ reveals.forEach(el => observer.observe(el));
   }, 200);
 })();
 
+function setFormStatus(msg) {
+  var el = document.getElementById('form-status');
+  if (el) { el.textContent = msg; } else { alert(msg); }
+}
 function sendEmail(event) {
   event.preventDefault();
   if (!window.emailjs || !window.emailjs.__ypascent_initialized) {
-    alert('Email service is not loaded yet. Please wait a moment and try again.');
+    setFormStatus('Email service is not loaded yet. Please wait a moment and try again, or email hr@ypascent.com directly.');
     return;
   }
   emailjs.sendForm('service_ilp7779', 'template_kkr3z12', event.target)
     .then(function() {
-      alert('Application submitted successfully! We will get back to you soon.');
+      setFormStatus('Application submitted successfully! We will get back to you soon.');
       document.getElementById('contactForm').reset();
     }, function(error) {
-      alert('Failed to send application: ' + JSON.stringify(error));
+      setFormStatus('Failed to send. Please email hr@ypascent.com directly.');
     });
 }
+
+// Mobile menu + auto year (2026-12-17)
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  var toggle = document.querySelector('.menu-toggle');
+  var links = document.getElementById('primary-nav');
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  // Reveal fallback: if IntersectionObserver unavailable, show everything
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+  }
+});
