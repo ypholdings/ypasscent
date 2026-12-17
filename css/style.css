@@ -910,3 +910,39 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .reveal { opacity:1; transform:none; }
   html { scroll-behavior:auto; }
 }
+
+/* ── Fluid desktop scaling 2026-12-17 ──
+   Fix: sections were full-bleed with fixed 60px
+   padding, so content stretched edge-to-edge on
+   wide monitors while type stayed fixed. */
+html { font-size: clamp(16px, 14px + 0.18vw, 18px); }
+body { line-height: 1.7; }
+img { max-width: 100%; height: auto; }
+.carousel-image { height: 100%; object-fit: cover; }
+p { max-width: 65ch; }
+.hero-desc { max-width: 46ch; }
+.hero { min-height: min(100svh, 860px); }
+.hero-title { font-size: clamp(3rem, 4.2vw, 4.6rem); }
+.page-hero-title { font-size: clamp(2.6rem, 4vw, 4.2rem); }
+.carousel-wrapper { padding-bottom: 0; aspect-ratio: 2 / 1; }
+
+@media (min-width: 901px) {
+  nav, nav.scrolled, footer, .page-hero,
+  .about, .why, .roles, .culture, .contact {
+    padding-inline: max(60px, calc((100vw - 1200px) / 2));
+  }
+  .hero-left { padding-left: max(70px, calc((100vw - 1200px) / 2)); }
+  .hero-right { padding-right: max(70px, calc((100vw - 1200px) / 2)); }
+  .about, .why, .roles, .culture, .contact {
+    padding-block: clamp(80px, 7vw, 120px);
+  }
+  .hero-stat { padding: clamp(28px, 2.4vw, 40px) clamp(24px, 2vw, 36px); }
+}
+@media (min-width: 1600px) {
+  nav, nav.scrolled, footer, .page-hero,
+  .about, .why, .roles, .culture, .contact {
+    padding-inline: max(60px, calc((100vw - 1280px) / 2));
+  }
+  .hero-left { padding-left: max(70px, calc((100vw - 1280px) / 2)); }
+  .hero-right { padding-right: max(70px, calc((100vw - 1280px) / 2)); }
+}
