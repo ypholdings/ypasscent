@@ -7,7 +7,7 @@
   --gold-light: #d4b07a;
   --gold-pale: #f0e4cc;
   --steel: #4a5568;
-  --steel-light: #718096;
+  --steel-light: #4a5568;
   --white: #ffffff;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'DM Sans', sans-serif;
@@ -891,4 +891,22 @@ footer {
   .form-row { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
   .page-hero { padding: 120px 24px 60px; }
+}
+
+/* ── Fixes 2026-12-17: mobile nav, a11y, reveal fallback ── */
+html { scroll-padding-top: 90px; }
+section[id], div[id] { scroll-margin-top: 90px; }
+.menu-toggle { display:none; background:none; border:1px solid var(--gold); color:var(--gold); font-size:1.1rem; line-height:1; padding:8px 12px; cursor:pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+@media (max-width: 900px) {
+  .menu-toggle { display:block; }
+  .nav-cta { display:none; }
+  nav .nav-links { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:rgba(245,242,236,0.98); padding:12px 24px 20px; border-bottom:1px solid rgba(184,150,90,0.25); }
+  nav .nav-links.open { display:flex; }
+  nav .nav-links li { padding:10px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  .reveal { opacity:1; transform:none; }
+  html { scroll-behavior:auto; }
 }

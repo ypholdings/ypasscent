@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — YP Ascent Partners</title>
+<meta name="description" content="Contact YP Ascent Partners in Taipei and Singapore. Careers: hr@ypascent.com.">
+<link rel="canonical" href="https://ypascent.com/contact.html">
+<link rel="alternate" hreflang="en" href="https://ypascent.com/contact.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://ypascent.com.tw/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://ypascent.com/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — YP Ascent Partners">
+<meta property="og:description" content="Contact YP Ascent Partners in Taipei and Singapore. Careers: hr@ypascent.com.">
+<meta property="og:url" content="https://ypascent.com/contact.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -14,13 +27,16 @@
 <!-- NAV -->
 <nav id="navbar">
   <a href="index.html" class="nav-logo">YP Ascent <span>Partners</span></a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="primary-nav">
     <li><a href="about.html">About</a></li>
     <li><a href="index.html#why">Why Join</a></li>
     <li><a href="index.html#roles">Open Roles</a></li>
     <li><a href="about.html#culture">Culture</a></li>
+    <li><a href="careers.html">Careers</a></li>
+    <li><a href="https://ypascent.com.tw/contact.html" hreflang="zh-Hant">中文</a></li>
   </ul>
   <a href="contact.html" class="nav-cta">Get in Touch</a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
 </nav>
 
 <!-- PAGE HERO -->
@@ -52,27 +68,29 @@
     <form id="contactForm" onsubmit="sendEmail(event)">
       <div class="form-row">
         <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input type="text" name="first_name" class="form-input" placeholder="Jane" required>
+          <label class="form-label" for="field-first_name">First Name</label>
+          <input type="text" name="first_name" id="field-first_name" autocomplete="given-name" class="form-input" placeholder="Jane" required>
         </div>
         <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input type="text" name="last_name" class="form-input" placeholder="Chen" required>
+          <label class="form-label" for="field-last_name">Last Name</label>
+          <input type="text" name="last_name" id="field-last_name" autocomplete="family-name" class="form-input" placeholder="Chen" required>
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Email</label>
-        <input type="email" name="email" class="form-input" placeholder="jane@example.com" required>
+        <label class="form-label" for="field-email">Email</label>
+        <input type="email" name="email" id="field-email" autocomplete="email" class="form-input" placeholder="jane@example.com" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Role of Interest</label>
-        <input type="text" name="role" class="form-input" placeholder="e.g. Senior AI Engineer" required>
+        <label class="form-label" for="field-role">Role of Interest</label>
+        <input type="text" name="role" id="field-role" autocomplete="organization-title" class="form-input" placeholder="e.g. Senior AI Engineer" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Tell us about yourself</label>
-        <textarea name="message" class="form-textarea" placeholder="Your background, what you're working on, and why YP Ascent..." required></textarea>
+        <label class="form-label" for="field-message">Tell us about yourself</label>
+        <textarea name="message" id="field-message" autocomplete="off" class="form-textarea" placeholder="Your background, what you're working on, and why YP Ascent..." required></textarea>
       </div>
       <button type="submit" class="form-submit">Submit Application</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+      <p>If the form does not work, email us directly at <a href="mailto:hr@ypascent.com">hr@ypascent.com</a>.</p>
     </form>
   </div>
 </section>
@@ -80,11 +98,12 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">YP Ascent <span>Partners</span></div>
-  <div class="footer-copy">© 2025 YP Ascent Partners Limited. All rights reserved.</div>
+  <div class="footer-copy">© <span class="year">2026</span> YP Ascent Partners Limited. All rights reserved.</div>
   <div class="footer-links">
     <a href="about.html">About</a>
-    <a href="index.html#roles">Careers</a>
-    <a href="contact.html">Contact</a>
+    <a href="careers.html">Careers</a>
+    <a href="https://ypascent.com.tw/contact.html" hreflang="zh-Hant">中文</a>
+    <a href="contact.html" aria-current="page">Contact</a>
   </div>
 </footer>
 
